@@ -1,0 +1,332 @@
+name: Heat pump water heater
+products:
+  - id: yyxyamp2bc6kunof
+    manufacturer: Ecogenica
+    model: EG-290FR
+entities:
+  - entity: water_heater
+    dps:
+      - id: 1
+        name: operation_mode
+        type: boolean
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            constraint: work_mode
+            conditions:
+              - dps_val: auto
+                value: performance
+              - dps_val: eco
+                value: eco
+      - id: 2
+        name: work_mode
+        type: string
+        hidden: true
+      - id: 9
+        name: temperature
+        type: integer
+        unit: C
+        range:
+          min: 50
+          max: 65
+      - id: 10
+        name: current_temperature
+        type: integer
+        mapping:
+          - scale: 10
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 20
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 20
+        type: bitfield
+        name: fault_code
+      - id: 20
+        type: bitfield
+        name: description
+        mapping:
+          - dps_val: 0
+            value: ok
+          - dps_val: 1
+            value: Main board communication
+          - dps_val: 2
+            value: Low pressure
+          - dps_val: 4
+            value: High pressure
+          - dps_val: 8
+            value: Compressor overload
+          - dps_val: 16
+            value: Discharge overheat
+          - dps_val: 32
+            value: Outside air sensor
+          - dps_val: 64
+            value: Coil sensor
+          - dps_val: 128
+            value: Suction sensor
+          - dps_val: 256
+            value: Discharge sensor
+          - dps_val: 512
+            value: Lower tank sensor
+          - dps_val: 1024
+            value: Upper tank sensor
+          - value: Multiple faults
+  - entity: sensor
+    translation_key: status
+    class: enum
+    dps:
+      - id: 13
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: heat
+            value: heating
+          - dps_val: hold
+            value: idle
+  - entity: sensor
+    name: Lower tank temperature
+    class: temperature
+    dps:
+      - id: 106
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    translation_key: ambient_temperature
+    class: temperature
+    dps:
+      - id: 101
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Coil temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 102
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Suction temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 103
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Discharge temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Expansion valve
+    category: diagnostic
+    icon: "mdi:valve"
+    dps:
+      - id: 107
+        type: integer
+        name: sensor
+        unit: steps
+        class: measurement
+  - entity: binary_sensor
+    name: Compressor
+    class: running
+    category: diagnostic
+    dps:
+      - id: 109
+        type: boolean
+        name: sensor
+  - entity: binary_sensor
+    name: Timer active
+    class: running
+    category: diagnostic
+    dps:
+      - id: 112
+        type: boolean
+        name: sensor
+  - entity: switch
+    name: Timer 1
+    icon: "mdi:timer-outline"
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: switch
+        mask: "0000000000FF000000000000000000000000"
+        readonly: true
+  - entity: time
+    name: Timer 1 start
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: hour
+        mask: "FF0000000000000000000000000000000000"
+        readonly: true
+      - id: 16
+        type: base64
+        name: minute
+        mask: "00FF00000000000000000000000000000000"
+        readonly: true
+  - entity: time
+    name: Timer 1 end
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: hour
+        mask: "0000FF000000000000000000000000000000"
+        readonly: true
+      - id: 16
+        type: base64
+        name: minute
+        mask: "000000FF0000000000000000000000000000"
+        readonly: true
+  - entity: number
+    name: Timer 1 temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: value
+        unit: C
+        mask: "00000000FF00000000000000000000000000"
+        readonly: true
+        range:
+          min: 50
+          max: 65
+  - entity: switch
+    name: Timer 2
+    icon: "mdi:timer-outline"
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: switch
+        mask: "0000000000000000000000FF000000000000"
+        readonly: true
+  - entity: time
+    name: Timer 2 start
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: hour
+        mask: "000000000000FF0000000000000000000000"
+        readonly: true
+      - id: 16
+        type: base64
+        name: minute
+        mask: "00000000000000FF00000000000000000000"
+        readonly: true
+  - entity: time
+    name: Timer 2 end
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: hour
+        mask: "0000000000000000FF000000000000000000"
+        readonly: true
+      - id: 16
+        type: base64
+        name: minute
+        mask: "000000000000000000FF0000000000000000"
+        readonly: true
+  - entity: number
+    name: Timer 2 temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: value
+        unit: C
+        mask: "00000000000000000000FF00000000000000"
+        readonly: true
+        range:
+          min: 50
+          max: 65
+  - entity: switch
+    name: Timer 3
+    icon: "mdi:timer-outline"
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: switch
+        mask: "0000000000000000000000000000000000FF"
+        readonly: true
+  - entity: time
+    name: Timer 3 start
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: hour
+        mask: "000000000000000000000000FF0000000000"
+        readonly: true
+      - id: 16
+        type: base64
+        name: minute
+        mask: "00000000000000000000000000FF00000000"
+        readonly: true
+  - entity: time
+    name: Timer 3 end
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: hour
+        mask: "0000000000000000000000000000FF000000"
+        readonly: true
+      - id: 16
+        type: base64
+        name: minute
+        mask: "000000000000000000000000000000FF0000"
+        readonly: true
+  - entity: number
+    name: Timer 3 temperature
+    class: temperature
+    category: config
+    dps:
+      - id: 16
+        type: base64
+        name: value
+        unit: C
+        mask: "00000000000000000000000000000000FF00"
+        readonly: true
+        range:
+          min: 50
+          max: 65
